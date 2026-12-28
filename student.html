@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFlow | Student Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="student-page">
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <h2>CampusFlow</h2>
+            </div>
+
+            <p class="sidebar-label">STUDENT MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active">Overview</a>
+                <a href="#profile" class="nav-link">My Profile</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>CampusFlow</p>
+                <small>Student Management System</small>
+                <button id="logout">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">STUDENT PORTAL</p>
+                    <h1>Student Dashboard</h1>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="avatar">S</div>
+                    <div>
+                        <strong>Student Account</strong>
+                        <small>CampusFlow Member</small>
+                    </div>
+                </div>
+            </header>
+
+            <p id="message"></p>
+
+            <section id="overview" class="dashboard-section">
+
+                <div class="welcome-section">
+                    <p class="eyebrow">WELCOME BACK</p>
+                    <h2>Hello, <span id="studentName">Loading...</span>!</h2>
+                    <p>Welcome to your personal student portal.</p>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Your Academic Information</h2>
+                </div>
+
+                <div class="stats-container">
+
+                    <div class="content-card">
+                        <p class="eyebrow">COURSE</p>
+                        <h2 id="studentCourse">Loading...</h2>
+                    </div>
+
+                    <div class="content-card">
+                        <p class="eyebrow">ACADEMIC YEAR</p>
+                        <h2 id="studentYear">Loading...</h2>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="profile" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>My Profile</h2>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="student-profile-header">
+                        <div class="student-large-avatar">S</div>
+
+                        <div>
+                            <h2 id="studentProfileName">Loading...</h2>
+                            <p>Registered Student</p>
+                        </div>
+                    </div>
+
+                    <div class="student-profile-details">
+
+                        <div>
+                            <span>Full Name</span>
+                            <strong id="studentFullName">Loading...</strong>
+                        </div>
+
+                        <div>
+                            <span>Email Address</span>
+                            <strong id="studentEmail">Loading...</strong>
+                        </div>
+
+                        <div>
+                            <span>Course</span>
+                            <strong id="studentProfileCourse">Loading...</strong>
+                        </div>
+
+                        <div>
+                            <span>Academic Year</span>
+                            <strong id="studentProfileYear">Loading...</strong>
+                        </div>
+
+<section id="attendance" class="dashboard-section">
+
+    <div class="section-heading">
+        <h2>My Attendance</h2>
+    </div>
+
+    <div class="content-card">
+        <h3>Attendance History</h3>
+        <div id="myAttendance">Loading attendance...</div>
+    </div>
+
+    <div class="content-card">
+        <h3>Attendance Summary</h3>
+        <div id="myAttendanceSummary">Loading summary...</div>
+    </div>
+
+</section>
+
+
+                    </div>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                CampusFlow Student Portal
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/student.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFlow | Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <h2>CampusFlow</h2>
+            </div>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#students" class="nav-link">Students</a>
+                <a href="#subjects" class="nav-link">Subjects</a>
+                <a href="#attendance" class="nav-link">Attendance</a>
+                <a href="#qrAttendance" class="nav-link">QR Attendance</a>
+                <a href="#history" class="nav-link">Attendance History</a>
+                <a href="#reports" class="nav-link">Reports</a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>CampusFlow</p>
+                <small>Student Management System</small>
+                <button id="logout">Logout</button>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">ADMINISTRATION</p>
+                    <h1>Admin Dashboard</h1>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin Account</small>
+                    </div>
+                </div>
+
+            </header>
+
+            <p id="message"></p>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="dashboard-section">
+
+                <div class="welcome-section">
+                    <div>
+                        <p class="eyebrow">OVERVIEW</p>
+                        <h2>Welcome back, Admin!</h2>
+                        <p>Here's what's happening with your institution.</p>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Dashboard Statistics</h2>
+                    <button id="refreshStats">Refresh Statistics</button>
+                </div>
+
+                <div id="adminStats" class="stats-container">
+                    Loading dashboard statistics...
+                </div>
+
+            </section>
+
+            <!-- STUDENT MANAGEMENT -->
+            <section id="students" class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MANAGEMENT</p>
+                        <h2>Student Management</h2>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Registered Students</h3>
+                    <div id="studentList">Loading students...</div>
+                </div>
+
+                <div class="content-card">
+
+                    <h3>Register Student</h3>
+
+                    <form id="registerStudentForm">
+
+                        <label for="registeredStudent">
+                            Select Registered Account:
+                        </label>
+
+                        <select id="registeredStudent" required>
+                            <option value="">Loading student accounts...</option>
+                        </select>
+
+                        <label for="newStudentCourse">Course:</label>
+
+                        <input
+                            type="text"
+                            id="newStudentCourse"
+                            placeholder="e.g. Data Science"
+                            required
+                        >
+
+                        <label for="newStudentYear">Year:</label>
+
+                        <select id="newStudentYear" required>
+                            <option value="">Select year</option>
+                            <option value="1">First Year</option>
+                            <option value="2">Second Year</option>
+                            <option value="3">Third Year</option>
+                            <option value="4">Fourth Year</option>
+                        </select>
+
+                        <button type="submit">Register Student</button>
+
+                    </form>
+
+                    <p id="registrationMessage"></p>
+
+                </div>
+
+            </section>
+
+            <!-- SUBJECT MANAGEMENT -->
+            <section id="subjects" class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ACADEMICS</p>
+                        <h2>Subject Management</h2>
+                    </div>
+                </div>
+
+                <div class="content-card">
+
+                    <h3>Add New Subject</h3>
+
+                    <form id="subjectForm">
+
+                        <label for="subjectName">Subject Name:</label>
+
+                        <input
+                            type="text"
+                            id="subjectName"
+                            placeholder="Enter subject name"
+                            required
+                        >
+
+                        <button type="submit">Add Subject</button>
+
+                    </form>
+
+                    <p id="subjectMessage"></p>
+
+                </div>
+
+                <div class="content-card">
+                    <h3>Available Subjects</h3>
+                    <div id="subjectList">Loading subjects...</div>
+                </div>
+
+            </section>
+
+            <!-- QR ATTENDANCE SECTION -->
+            <section id="qrAttendance" class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SMART ATTENDANCE</p>
+                        <h2>QR Attendance</h2>
+                    </div>
+                </div>
+
+                <div class="content-card">
+
+                    <h3>Generate Attendance QR</h3>
+
+                    <p>
+                        Select a subject and generate a temporary QR code
+                        for students to mark their attendance.
+                    </p>
+
+                    <form id="qrAttendanceForm">
+
+                        <label for="qrSubject">Select Subject:</label>
+
+                        <select id="qrSubject" required>
+                            <option value="">Loading subjects...</option>
+                        </select>
+
+                        <button type="submit" id="generateQRButton">
+                            Generate QR Code
+                        </button>
+
+                    </form>
+
+                    <p id="qrMessage"></p>
+
+                    <div id="qrResult" style="display:none;">
+
+                        <h3>Scan to Mark Attendance</h3>
+
+                        <div id="qrCode"></div>
+
+                        <p id="qrExpiry"></p>
+
+                        <button type="button" id="closeQRButton">
+                            Close QR Session
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ATTENDANCE MANAGEMENT -->
+            <section id="attendance" class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DAILY OPERATIONS</p>
+                        <h2>Attendance Management</h2>
+                    </div>
+                </div>
+
+                <div class="content-card">
+
+                    <form id="attendanceForm">
+
+                        <label for="attendanceStudent">Select Student:</label>
+
+                        <select id="attendanceStudent" required>
+                            <option value="">Loading students...</option>
+                        </select>
+
+                        <label for="attendanceSubject">Select Subject:</label>
+
+                        <select id="attendanceSubject" required>
+                            <option value="">Loading subjects...</option>
+                        </select>
+
+                        <label for="attendanceDate">Date:</label>
+
+                        <input type="date" id="attendanceDate" required>
+
+                        <label for="attendanceStatus">Attendance Status:</label>
+
+                        <select id="attendanceStatus" required>
+                            <option value="present">Present</option>
+                            <option value="absent">Absent</option>
+                            <option value="late">Late</option>
+                        </select>
+
+                        <button type="submit">Mark Attendance</button>
+
+                    </form>
+
+                    <p id="attendanceMessage"></p>
+
+                </div>
+
+            </section>
+
+            <!-- ATTENDANCE HISTORY -->
+            <section id="history" class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">RECORDS</p>
+                        <h2>Attendance History</h2>
+                    </div>
+
+                    <button id="refreshAttendance">Refresh Attendance</button>
+                </div>
+
+                <div class="content-card">
+                    <div id="attendanceHistory">
+                        Loading attendance records...
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- REPORTS -->
+            <section id="reports" class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ANALYTICS</p>
+                        <h2>Attendance Reports</h2>
+                    </div>
+
+                    <button id="refreshReport">Refresh Reports</button>
+                </div>
+
+                <div class="content-card">
+                    <div id="attendanceReport">
+                        Loading attendance reports...
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>CampusFlow © 2026</p>
+                <p>Student Management System</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/qr-admin.js"></script>
+
+</body>
+</html>
+
